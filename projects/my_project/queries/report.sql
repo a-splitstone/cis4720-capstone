@@ -5,7 +5,8 @@
 
    The library version: projects/library_example/queries/report.sql
    Write your SQL below this comment. */
-
+   
+-- displays the beer name and the number of kegs that are on tap, empty, and in stock for each beer
 SELECT b.beer_name   AS "Beer Name",
    SUM(CASE WHEN k.status = 'On Tap' THEN 1 ELSE 0 END) AS "On Tap",
    SUM(CASE WHEN k.status = 'Empty' THEN 1 ELSE 0 END) AS "Empty",

@@ -8,19 +8,19 @@ ICON = "cup-fill"                            # any icon name from icons.getboots
 
 YOUR_NAME = "Alyssa Splitstone"
 COURSE = "CIS 4720"                          # or CIS 2020
-GITHUB_URL = ""                              # your repository address, once you have one
+GITHUB_URL = "https://github.com/a-splitstone/cis4720-capstone.git"                              # your repository address, once you have one
 
 # What one row on the Browse page is called, for example "recipe" and "recipes"
 ITEM = "batch"
 ITEMS = "batches"
 
 BROWSE_TITLE = "Production Batches"
-BROWSE_INTRO = "View all brwery production batches. Click a batch to see its details and kegs."
+BROWSE_INTRO = "View all brewery production batches. Click a batch to see its details and kegs."
 
 DETAIL_RELATED_TITLE = "Kegs in This Batch"
-DETAIL_RELATED_EMPTY = "o kegs have been recorded for this batch yet."
+DETAIL_RELATED_EMPTY = "No kegs have been recorded for this batch yet."
 
-SEARCH_HINT = "Search by beer name or style"
+SEARCH_HINT = "Search by beer name, style, brew date, or kegged date."
 
 REPORT_TITLE = "Keg Inventory by Beer"
 REPORT_INTRO = "See how many kegs are in stock, on tap, or empty for each beer."

@@ -7,5 +7,6 @@
    The library version: projects/library_example/queries/add.sql
    Write your SQL below this comment. */
 
+-- insert a new row into the production_batch table with the provided beer_id, brew_date, and kegged_date
 INSERT INTO production_batch (beer_id, brew_date, kegged_date)
-VALUES (:beer_id, :brew_date, :kegged_date)
+VALUES (:beer_id, :brew_date, :kegged_date);

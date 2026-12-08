@@ -22,7 +22,7 @@
    Write your CREATE TABLE statements below this line.
    ========================================================================== */
 
--- creates a table for beer with the beed_id using integer primary key to
+-- creates a table for beer with the beer_id using integer primary key to
 -- act as the auto_increment.
 CREATE TABLE IF NOT EXISTS beer( 
   beer_id INTEGER PRIMARY KEY,
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS beer(
 -- creates a production table that references the beer_id PK
 CREATE TABLE IF NOT EXISTS production_batch(
   batch_id  INTEGER PRIMARY KEY,
-  beer_id INTEGER,
+  beer_id INTEGER NOT NULL,
   brew_date TEXT,
   kegged_date TEXT,
   FOREIGN KEY(beer_id) REFERENCES beer(beer_id)
@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS keg(
   FOREIGN KEY (batch_id)  REFERENCES production_batch(batch_id)
 );
 
--- summerizes keg inventory for each beer
+-- summarizes keg inventory for each beer
 CREATE VIEW beer_inventory AS
 SELECT b.beer_name   AS "Beer Name",
    SUM(CASE WHEN k.status = 'On Tap' THEN 1 ELSE 0 END) AS "On Tap",
@@ -60,6 +60,7 @@ JOIN production_batch pb ON b.beer_id = pb.beer_id
 JOIN keg k ON pb.batch_id = k.batch_id
 GROUP BY b.beer_name;
 
+-- creates a trigger to validate the status of the keg before inserting a new row
 CREATE TRIGGER validate_keg_status
 BEFORE INSERT ON keg
 FOR EACH ROW

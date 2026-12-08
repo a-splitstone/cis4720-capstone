@@ -9,6 +9,7 @@
    The library version: projects/library_example/queries/add_author_options.sql
    Write your SQL below this comment. */
 
+-- select the id and name of all beers, ordered by name, for use in a dropdown menu
 SELECT beer_id, beer_name
 FROM beer
 ORDER BY beer_name;

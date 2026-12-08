@@ -14,5 +14,5 @@
 SELECT
    (SELECT COUNT(*) FROM beer)    AS 'Total Beers',
    (SELECT COUNT(*) FROM production_batch)      AS 'Production Batches',
-   (SELECT COUNT(*) FROM keg WHERE status is 'In Stock')      AS 'Kegs In Stock',
-   (SELECT COUNT(*) FROM keg WHERE status is 'On Tap')     AS 'Kegs On Tap';
+   (SELECT SUM("In Stock") FROM beer_inventory) AS 'Kegs In Stock',
+   (SELECT SUM("On Tap") FROM beer_inventory)   AS 'Kegs On Tap';

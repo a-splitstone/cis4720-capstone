@@ -5,18 +5,17 @@
 **Live site:** https://brew-tracker-q6g3.onrender.com/
 **Built by:** Alyssa Splitstone, CIS 4720
 
-This site would be for small breweries that want to keep track of their inventory of kegs, what is on tap, and details that could
-drive future data points.
+This application is designed for small breweries to track their beer production and keg inventory. It allows users to view prodcution batches, see the kegs, search for beers and add new batches. It provides a summary of how many kegs are currently in stock, on tap, or empty.
 
 **Database design**
 
 ![ER diagram](erd.png)
-
+[View my ER Diagram AI Review](erd-ai-review.pdf)
 | Table | What one row is |
 |---|---|
-| beer | one beer, incuding its name, style, and ABV |
+| beer | one beer, including its name, style, and ABV |
 | production_batch | one brewing batch, linked to a beer and its production dates |
-| keg | one keg produced from a batch, icluding its size and current status |
+| keg | one keg produced from a batch, including its size and current status |
 
 ---
 

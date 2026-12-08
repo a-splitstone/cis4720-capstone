@@ -7,11 +7,11 @@
    The library version: projects/library_example/queries/list.sql
    Write your SQL below this comment. */
 
--- selects the id, beer na,e, style, brew and kegged date and joins
+-- selects the id, beer name, style, brew and kegged date and joins
 -- the beer and production_batch tables
 SELECT pb.batch_id AS id,
        b.beer_name AS "Beer Name",
-       b.style AS "Style",
+       b.style AS "Beer Style",
        pb.brew_date AS "Brew Date",
        pb.kegged_date AS "Kegged Date"
        FROM production_batch pb
