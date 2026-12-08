@@ -7,3 +7,13 @@
    The library version: projects/library_example/queries/detail.sql
    Write your SQL below this comment. */
 
+-- displays the selected production batch with its beer name, style, ABV, and brweing/kegging dates
+SELECT pb.batch_id  AS id,
+       b.beer_name   AS "Beer Name",
+       b.style  AS "Style",
+       b.abv   AS "ABV%",
+       pb.brew_date  AS "Brew Date",
+       pb.kegged_date   AS "Kegged Date"
+       FROM beer b
+       JOIN production_batch pb ON b.beer_id = pb.beer_id
+       WHERE pb.batch_id = :id;

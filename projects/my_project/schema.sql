@@ -22,3 +22,48 @@
    Write your CREATE TABLE statements below this line.
    ========================================================================== */
 
+-- creates a table for beer with the beed_id using integer primary key to
+-- act as the auto_increment.
+CREATE TABLE IF NOT EXISTS beer( 
+  beer_id INTEGER PRIMARY KEY,
+  beer_name TEXT NOT NULL,
+  style TEXT,
+  abv REAL
+);
+
+-- creates a production table that references the beer_id PK
+CREATE TABLE IF NOT EXISTS production_batch(
+  batch_id  INTEGER PRIMARY KEY,
+  beer_id INTEGER,
+  brew_date TEXT,
+  kegged_date TEXT,
+  FOREIGN KEY(beer_id) REFERENCES beer(beer_id)
+);
+
+-- creates a keg table to keep track of the keg status
+CREATE TABLE IF NOT EXISTS keg(
+  keg_id  INTEGER PRIMARY KEY,
+  batch_id  INTEGER NOT NULL,
+  size_gallons  REAL,
+  status  TEXT,
+  FOREIGN KEY (batch_id)  REFERENCES production_batch(batch_id)
+);
+
+-- summerizes keg inventory for each beer
+CREATE VIEW beer_inventory AS
+SELECT b.beer_name   AS "Beer Name",
+   SUM(CASE WHEN k.status = 'On Tap' THEN 1 ELSE 0 END) AS "On Tap",
+   SUM(CASE WHEN k.status = 'Empty' THEN 1 ELSE 0 END) AS "Empty",
+   SUM(CASE WHEN k.status = 'In Stock' THEN 1 ELSE 0 END) AS "In Stock"
+FROM beer b
+JOIN production_batch pb ON b.beer_id = pb.beer_id
+JOIN keg k ON pb.batch_id = k.batch_id
+GROUP BY b.beer_name;
+
+CREATE TRIGGER validate_keg_status
+BEFORE INSERT ON keg
+FOR EACH ROW
+WHEN NEW.status NOT IN ('In Stock', 'On Tap', 'Empty')
+BEGIN
+    SELECT RAISE(ABORT, "Status not allowed");
+END;

@@ -9,3 +9,6 @@
    The library version: projects/library_example/queries/add_author_options.sql
    Write your SQL below this comment. */
 
+SELECT beer_id, beer_name
+FROM beer
+ORDER BY beer_name;

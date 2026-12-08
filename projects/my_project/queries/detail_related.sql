@@ -6,3 +6,9 @@
    The library version: projects/library_example/queries/detail_related.sql
    Write your SQL below this comment. */
 
+-- shows the details of the keg id, what size keg, and the status.
+SELECT keg.keg_id AS "Keg ID",
+       keg.size_gallons AS "Size (Gallons)",
+       keg.status AS "Status"
+      FROM keg
+      WHERE keg.batch_id = :id;
