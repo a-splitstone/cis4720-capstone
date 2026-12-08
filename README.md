@@ -1,11 +1,12 @@
-# My Capstone Project
+# Brewery Production & Keg Inventory Tracker
 
-> **Students:** fill in this top section in Part 4, Step 13 of the guide. Replace everything in this box.
 
-**Live site:** https://your-app-name.onrender.com
-**Built by:** Your Name, CIS 4720
 
-One or two sentences about what your site keeps track of and who would use it.
+**Live site:** https://brew-tracker-q6g3.onrender.com/
+**Built by:** Alyssa Splitstone, CIS 4720
+
+This site would be for small breweries that want to keep track of their inventory of kegs, what is on tap, and details that could
+drive future data points.
 
 **Database design**
 
@@ -13,9 +14,9 @@ One or two sentences about what your site keeps track of and who would use it.
 
 | Table | What one row is |
 |---|---|
-| table_one | ... |
-| table_two | ... |
-| table_three | ... |
+| beer | one beer, incuding its name, style, and ABV |
+| production_batch | one brewing batch, linked to a beer and its production dates |
+| keg | one keg produced from a batch, icluding its size and current status |
 
 ---
 
